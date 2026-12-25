@@ -1,0 +1,73 @@
+name: BatteryWidget
+options:
+  bundleIdPrefix: com.abdelrhman
+  deploymentTarget:
+    macOS: "15.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: GTSBZ9SCZ2
+    CODE_SIGN_IDENTITY: "Apple Development"
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+
+targets:
+  BatteryWidget:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+        excludes:
+          - "*.entitlements"
+      - path: Shared
+    entitlements:
+      path: App/BatteryWidget.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups:
+          - GTSBZ9SCZ2.com.abdelrhman.battery-widget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.abdelrhman.battery-widget
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSUIElement: false
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_EMIT_LOC_STRINGS: YES
+        PRODUCT_NAME: "Battery Widget"
+        CODE_SIGN_ENTITLEMENTS: App/BatteryWidget.entitlements
+    dependencies:
+      - target: BatteryWidgetExtension
+        embed: true
+
+  BatteryWidgetExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Widget
+        excludes:
+          - "*.entitlements"
+      - path: Shared
+    entitlements:
+      path: Widget/BatteryWidgetExtension.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups:
+          - GTSBZ9SCZ2.com.abdelrhman.battery-widget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.abdelrhman.battery-widget.extension
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_EMIT_LOC_STRINGS: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        CODE_SIGN_ENTITLEMENTS: Widget/BatteryWidgetExtension.entitlements
+    info:
+      path: Widget/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
